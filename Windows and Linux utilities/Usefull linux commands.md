@@ -489,9 +489,63 @@ history | grep /usr/bin
 | `Ctrl-O` | Execute the current item in the history list and advance to the next one. This is handy if we are trying to re-execute a sequence of commands in the history list. |
 
 
+| Sequence | Action |
+| :--- | :--- |
+| `!!` | Repeat the last command. It is probably easier to press the up arrow and enter. |
+| `!number` | Repeat history list item `number`. |
+| `!string` | Repeat last history list item starting with `string`. |
+| `!?string` | Repeat last history list item containing `string`. |
+
+#### PERMISSIONS
+
+```bash
+ls -l foo.txt
+-rw-rw-r-- 1 me me 0 2016-03-06 14:52 foo.tx
+```
+
+
+| Attribute | File Type | Description |
+| :--- | :--- | :--- |
+| `-` | Regular file | A standard file (text, binary, image, etc.). |
+| `d` | Directory | A folder containing other files and directories. |
+| `l` | Symbolic link | A shortcut pointing to another file. Its permissions always show as `rwxrwxrwx` (dummy values); the target file's actual permissions apply. |
+| `c` | Character special file | A device that handles data as a stream of bytes (e.g., a terminal or `/dev/null`). |
+| `b` | Block special file | A device that handles data in blocks (e.g., a hard disk, SSD, or DVD drive). |
+
+
+| Attribute | Files | Directories |
+| :--- | :--- | :--- |
+| `r` | Allows a file to be opened and read. | Allows a directory’s contents to be listed, but no file information is available unless the execute (`x`) attribute is also set. |
+| `w` | Allows a file to be written to or truncated; however, this attribute does not allow files to be renamed or deleted (which is determined by directory attributes). | Allows files within a directory to be created, deleted, and renamed if the execute (`x`) attribute is also set. |
+| `x` | Allows a file to be treated as a program and executed. Script files must also be set as readable (`r`) to be executed. | Allows a directory to be entered (`cd directory`) and directory metadata (`ls -l directory`) to be accessed. File operations like `cp`, `rm`, and `mv` require this access on the directory. |
 
 
 
+| File Attributes | Meaning |
+| :--- | :--- |
+| `-rwx------` | A regular file that is readable, writable, and executable by the file’s owner. No one else has any access. |
+| `-rw-------` | A regular file that is readable and writable by the file’s owner. No one else has any access. |
+| `-rw-r--r--` | A regular file that is readable and writable by the file’s owner. Members of the file’s owner group may read the file. The file is readable by others. |
+| `-rwxr-xr-x` | A regular file that is readable, writable, and executable by the file’s owner. The file may be read and executed by everybody else. |
+| `-rw-rw----` | A regular file that is readable and writable by the file’s owner and members of the file’s group owner only. |
+| `lrwxrwxrwx` | A symbolic link. All symbolic links have “dummy” permissions. The real permissions are kept with the actual file pointed to by the symbolic link. |
+| `drwxrwx---` | A directory. The owner and the members of the owner group may enter the directory and create, rename, and remove files within the directory. |
+| `drwxr-x---` | A directory. The owner may enter the directory and create, rename, and delete files within the directory. Members of the owner group may enter the directory but cannot create, delete, or rename files. |
+
+
+| Octal | Binary | File Mode |
+| :--- | :--- | :--- |
+| `0` | `000` | `---` |
+| `1` | `001` | `--x` |
+| `2` | `010` | `-w-` |
+| `3` | `011` | `-wx` |
+| `4` | `100` | `r--` |
+| `5` | `101` | `r-x` |
+| `6` | `110` | `rw-` |
+| `7` | `111` | `rwx` |
+7 (rwx), 6 (rw-), 5 (r-x), 4 (r--), and 0 (---).
+
+remember r=4,w=2 and x=1
 
 must used linux utilities for master grep,sed,tr,ed,awk ,uniq,sort and vi.
 
