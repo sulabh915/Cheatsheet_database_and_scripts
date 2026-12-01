@@ -547,6 +547,31 @@ ls -l foo.txt
 
 remember r=4,w=2 and x=1
 
+
+using symbol :
+
+| Symbol | Meaning |
+| :--- | :--- |
+| `u` | Short for “user” (that is, the file or directory’s owner). |
+| `g` | Group owner. |
+| `o` | Short for “others.” |
+| `a` | Short for “all.” This is the combination of `u`, `g`, and `o`. |
+
+
+| Notation | Meaning |
+| :--- | :--- |
+| `u+x` | Add execute permission for the owner. |
+| `u-x` | Remove execute permission from the owner. |
+| `+x` | Add execute permission for the user, group, and others. This is equivalent to `a+x`. |
+| `o-rw` | Remove the read and write permissions from anyone besides the user and group owner. |
+| `go=rw` | Set the group owner and anyone besides the user to have read and write permission. If either the group owner or others previously had execute permission, it is removed. |
+| `u+x,go=rx` | Add execute permission for the user and set the permissions for the group and others to read and execute. Multiple specifications may be separated by commas. |
+
+
+
+
+
+
 must used linux utilities for master grep,sed,tr,ed,awk ,uniq,sort and vi.
 
 awk : mostly used tool for text processing
