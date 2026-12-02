@@ -575,7 +575,21 @@ Special permission :
 | **SGID** (Set Group ID) | `s` / `S` (group) | `2000` | Runs with the file group's privileges. | New files inherit the directory's group instead of the creator's primary group. |
 | **Sticky Bit** | `t` / `T` (others) | `1000` | Ignored on modern Linux. | Users can only delete or rename files they own (or if they own the directory/`root`). |
 
+Changing Identities:
 
+```bash
+su [-[l]] [user]
+```
+
+```bash
+su 
+Password:
+```
+
+
+```bash
+su -c ′ls -l /root/*′
+```
 
 
 must used linux utilities for master grep,sed,tr,ed,awk ,uniq,sort and vi.
