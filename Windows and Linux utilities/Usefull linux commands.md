@@ -654,8 +654,6 @@ sudo usermod -a -G music janet
 sudo usermod -a -G music tony
 ```
 
-
-
 changing your password:
 ```bash
 passwd Changing password for me. 
@@ -664,6 +662,20 @@ New password:
 Retype new password: 
 passwd: password updated successfully
 ```
+
+
+| Command | Description |
+| :--- | :--- |
+| `lastlog` | Report the most recent login of all users or of a given user. |
+| `useradd` | Create a new user or update default new user information. |
+| `userdel` | Delete a user account and related files. |
+| `usermod` | Modify a user account. |
+| `groupadd` | Create a new group. |
+| `groupdel` | Delete a group. |
+| `groupmod` | Modify a group definition on the system. |
+
+
+
 
 
 must used linux utilities for master grep,sed,tr,ed,awk ,uniq,sort and vi.
