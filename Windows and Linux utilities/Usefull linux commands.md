@@ -648,6 +648,11 @@ janet@linuxbox ~]$ sudo ls -l ~tony/myfile.txt
 ```
 
 
+```bash
+sudo groupadd music
+sudo usermod -a -G music janet
+sudo usermod -a -G music tony
+```
 
 
 
