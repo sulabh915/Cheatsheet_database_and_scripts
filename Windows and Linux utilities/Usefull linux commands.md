@@ -567,7 +567,13 @@ using symbol :
 | `go=rw` | Set the group owner and anyone besides the user to have read and write permission. If either the group owner or others previously had execute permission, it is removed. |
 | `u+x,go=rx` | Add execute permission for the user and set the permissions for the group and others to read and execute. Multiple specifications may be separated by commas. |
 
+Special permission :
 
+| Permission | Symbolic | Octal | Applied to Files | Applied to Directories |
+| :--- | :--- | :--- | :--- | :--- |
+| **SUID** (Set User ID) | `s` / `S` (owner) | `4000` | Runs with the file owner's privileges (e.g., `root`) instead of the user's. | Ignored on Linux. |
+| **SGID** (Set Group ID) | `s` / `S` (group) | `2000` | Runs with the file group's privileges. | New files inherit the directory's group instead of the creator's primary group. |
+| **Sticky Bit** | `t` / `T` (others) | `1000` | Ignored on modern Linux. | Users can only delete or rename files they own (or if they own the directory/`root`). |
 
 
 
