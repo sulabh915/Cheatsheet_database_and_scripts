@@ -647,7 +647,7 @@ janet@linuxbox ~]$ sudo ls -l ~tony/myfile.txt
 -rw-r--r-- 1 tony tony tony 2025-03-20 14:30 /home/tony/myfile.txt
 ```
 
-
+add group and append users :
 ```bash
 sudo groupadd music
 sudo usermod -a -G music janet
@@ -656,7 +656,14 @@ sudo usermod -a -G music tony
 
 
 
-
+changing your password:
+```bash
+passwd Changing password for me. 
+Current password: 
+New password: 
+Retype new password: 
+passwd: password updated successfully
+```
 
 
 must used linux utilities for master grep,sed,tr,ed,awk ,uniq,sort and vi.
