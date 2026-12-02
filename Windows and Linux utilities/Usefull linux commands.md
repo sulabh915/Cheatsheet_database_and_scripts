@@ -588,8 +588,70 @@ Password:
 
 
 ```bash
+su -c ′command′
 su -c ′ls -l /root/*′
 ```
+
+
+## Sudo
+
+| Command                          | Description                                                                |
+| :------------------------------- | :------------------------------------------------------------------------- |
+| `sudo <command>`                 | Run a command as `root` (default).                                         |
+| `sudo !!`                        | Re-run the previous command with `sudo`.                                   |
+| `sudo -u <user> <command>`       | Run a command as a specific user (e.g., `sudo -u www-data whoami`).        |
+| `sudo -i`                        | Start an interactive login shell as `root` (loads `root`'s environment).   |
+| `sudo -s`                        | Start a non-login shell as `root` (keeps current environment variables).   |
+| `sudo -l`                        | List the `sudo` privileges allowed for the current user.                   |
+| `sudo -v`                        | Refresh/extend the `sudo` password timeout without running a command.      |
+| `sudo -k`                        | Invalidate the cached credentials immediately (forces password next time). |
+| `sudoedit <file>` (or `sudo -e`) | Safely edit a privileged file using your default `$EDITOR`.                |
+
+
+```sudoers
+# 1. Grant full sudo access to a group (standard on Debian/Ubuntu or RHEL/Fedora)
+%sudo   ALL=(ALL:ALL) ALL
+%wheel  ALL=(ALL:ALL) ALL
+
+# 2. Grant full sudo access to a single user
+alice   ALL=(ALL:ALL) ALL
+
+# 3. Passwordless sudo for a specific user (common for automation/deploy users)
+deploy  ALL=(ALL) NOPASSWD: ALL
+
+# 4. Allow a user to run ONLY specific commands without a password
+bob     ALL=(root) NOPASSWD: /usr/bin/systemctl restart nginx, /usr/bin/systemctl status nginx
+
+# 5. Allow a user to run commands as a service account (e.g., postgres)
+dev     ALL=(postgres) /usr/bin/psql, /usr/bin/pg_dump
+
+# 6. Deny a specific command while allowing others (place denials AFTER broad rules)
+charlie ALL=(ALL) ALL, !/usr/bin/su, !/bin/bash
+```
+
+
+### chown—Change File Owner and Group
+
+```bash
+chown [owner][:[group]] file...
+
+[janet@linuxbox ~]$ sudo cp myfile.txt ~tony 
+Password:
+
+janet@linuxbox ~]$ sudo ls -l ~tony/myfile.txt
+-rw-r--r-- 1 root root root 2025-03-20 14:30 /home/tony/myfile.txt
+
+[janet@linuxbox ~]$ sudo chown tony: ~tony/myfile.txt
+
+[janet@linuxbox ~]$ sudo ls -l ~tony/myfile.txt
+-rw-r--r-- 1 tony tony tony 2025-03-20 14:30 /home/tony/myfile.txt
+```
+
+
+
+
+
+
 
 
 must used linux utilities for master grep,sed,tr,ed,awk ,uniq,sort and vi.
