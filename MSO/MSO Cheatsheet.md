@@ -151,7 +151,8 @@ user2@mysajewel.com
 	 - Delete Google's MX records (`://google.com`, etc.) and add Microsoft 365's MX record (found in **Microsoft 365 Admin Center** > **Settings** > **Domains** > `mysajewel.com` > **DNS records**).
 	 - - Also update your **SPF** (`v=spf1 include:://outlook.com -all`) and **Autodiscover** (`://outlook.com`) records to Microsoft 365.
 4. **Complete the batch:**
-	- After updating your DNS records, return to the Migration dashboard in Exchange Admin Center, select your batch (`mysajewel.com migration google to mso`), and click **Complete this migration batch**. This runs one final delta sync to catch any last-minute emails sent during the DNS switch and finalizes the mailboxes.
+	- After updating your DNS records, return to the Migration dashboard in Exchange Admin Center, select your batch (`migration google to mso`), and click **Complete this migration batch**. This runs one final delta sync to catch any last-minute emails sent during the DNS switch and finalizes the mailboxes.
+	- Microsoft 365 will run one final incremental sync to catch any emails that arrived in Google Workspace during your DNS switch, then change the batch status to **Completed**.
 
 
 
