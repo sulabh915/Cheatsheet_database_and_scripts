@@ -164,6 +164,20 @@ PSA: Google blocks service account key creation by default to enable it if you'r
 ```
 
 
+
+##  Phase 3: Google drive to MSO onedrive migration Steps by Steps
+
+
+> [!NOTE] prerequest:
+> - **OneDrive Provisioned:** Every one of your 25 users must have a OneDrive license assigned and their OneDrive space provisioned (signing into OneDrive once or pre-provisioning via PowerShell creates their URL ).
+> - **Admin Roles:** You need **SharePoint Administrator** (or Global Admin) in Microsoft 365, and **Super Admin** in Google Workspace.
+
+
+
+
+
+
+
 #### MSO To Google Workspace Migration
 
 Phase 1: Office 365 / Exchange Prep
