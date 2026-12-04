@@ -134,6 +134,7 @@ https://mail.google.com/,https://www.googleapis.com/auth/calendar,https://www.go
 3. Upload the **JSON key file** you downloaded from Google Cloud in Phase 1.
 4. Upload your prepared **CSV file** containing the list of target email addresses mapping the Google source mailboxes to the Microsoft destination mailboxes.
 5. Choose your target delivery options, save, and **Start** the migration batch.
+6. **Select `Automatically start the batch`, keep `Manually completing the batch later` selected, leave `India Standard Time` as is, and click `Save`.**
 
 csv file should look like this
 ```bash
@@ -142,6 +143,15 @@ info@mysajewel.com
 user2@mysajewel.com
 ```
 
+### 4. Start the migration 
+1.start the migration sync the email properly regulary sync email even after complet
+2. **Wait for all users to show `Synced`:**
+3. Switch your DNS records (only after all  show `Synced`)
+	 - Log into your domain DNS provider for `mysajewel.com`.
+	 - Delete Google's MX records (`://google.com`, etc.) and add Microsoft 365's MX record (found in **Microsoft 365 Admin Center** > **Settings** > **Domains** > `mysajewel.com` > **DNS records**).
+	 - - Also update your **SPF** (`v=spf1 include:://outlook.com -all`) and **Autodiscover** (`://outlook.com`) records to Microsoft 365.
+4. **Complete the batch:**
+	- After updating your DNS records, return to the Migration dashboard in Exchange Admin Center, select your batch (`mysajewel.com migration google to mso`), and click **Complete this migration batch**. This runs one final delta sync to catch any last-minute emails sent during the DNS switch and finalizes the mailboxes.
 
 
 
