@@ -172,6 +172,17 @@ PSA: Google blocks service account key creation by default to enable it if you'r
 > - **OneDrive Provisioned:** Every one of your 25 users must have a OneDrive license assigned and their OneDrive space provisioned (signing into OneDrive once or pre-provisioning via PowerShell creates their URL ).
 > - **Admin Roles:** You need **SharePoint Administrator** (or Global Admin) in Microsoft 365, and **Super Admin** in Google Workspace.
 
+Step 1: Connect Google Workspace to SharePoint Migration Manager
+
+1. Open the **Microsoft 365 Admin Center** > **Show all** > **SharePoint** (to open the SharePoint Admin Center).
+2. In the left navigation menu, click **Migration**.
+3. Under **Google Workspace**, click **Get started**.
+4. Click **Connect to Google Workspace**.
+5. Click **Install and authorize** [1]—this opens Google Workspace Marketplace in a new tab.
+    - Sign in with your Google Workspace Super Admin (`info@mysajewel.com`), click **Domain install** (or **Admin install**), accept the permissions, and close the tab.
+6. Return to the SharePoint Migration Manager tab and click **Next**.
+7. Click **Sign in to Google Workspace**, authenticate with `info@mysajewel.com`, and click **Finish**.
+
 
 
 
