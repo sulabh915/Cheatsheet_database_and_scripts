@@ -185,6 +185,17 @@ Step 1: Connect Google Workspace to SharePoint Migration Manager
 
 
 
+Remember:
+Microsoft Copies vs. Skips
+
+| Item in Google Workspace              | Copied to OneDrive?            | Why / How to Handle If Needed                                                                                    |
+| ------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| **Active `My Drive` files & folders** | **Yes**                        | Copied with folder structure, permissions, and Docs/Sheets/Slides converted to Office formats                    |
+| **`Shared Drives` (Team Drives)**     | **Yes (if selected)**          | Must be added from the **Drives** tab and mapped to a **SharePoint site** (not personal OneDrive)                |
+| **Gmail emails, contacts, calendars** | **Already handled separately** | Copied into Exchange Online (Outlook) via your Exchange migration batch                                          |
+| **Google Drive `Trash`**              | **Skipped**                    | If a user needs a trashed file, restore it in Google Drive first and rerun **Migrate**                           |
+| **Google Photos & device backups**    | **Skipped**                    | Must be exported via [Google Takeout](https://takeout.google.com/) and uploaded manually if needed               |
+| **`Shared with me` shortcuts**        | **Skipped for the recipient**  | Migrated once from the **file owner's** `My Drive` with sharing permissions preserved so there are no duplicates |
 
 
 
