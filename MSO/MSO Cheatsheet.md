@@ -93,6 +93,21 @@ Search for each of the following APIs in the top Cloud Console search bar, open 
 * 📅 **Google Calendar API**
 * 👥 **Google People API** (for Contacts)
 
+### 5. Grant Domain-Wide Delegation in Google Admin
+- Click on your newly created service account's from previous step , and **copy the Unique ID (OAuth 2 Client ID)** you will need this id ...
+- Open [Google Admin Console](https://admin.google.com/) > **Security** > **Access and data control** > **API controls**.
+- Scroll down and click **Manage Domain Wide Delegation** > **Add new**.
+- In **Client ID**, paste the **Unique ID** you copied 
+- In **OAuth scopes**, paste these exact URLs (comma-separated):
+```bash
+https://mail.google.com/,https://www.googleapis.com/auth/calendar,https://www.google.com/m8/feeds/,https://www.googleapis.com/auth/contacts.readonly,https://www.googleapis.com/auth/directory.readonly,https://www.googleapis.com/auth/gmail.settings.basic,https://www.googleapis.com/auth/gmail.settings.sharing
+
+```
+- Click **Authorize**
+
+
+
+
 ---
 
 ## Ⓜ️ Phase 2: Microsoft 365 Admin Center Configuration
@@ -103,6 +118,9 @@ Search for each of the following APIs in the top Cloud Console search bar, open 
 3. Enter a unique **Migration Batch Name** and choose **Migration to Exchange Online** as the path.
 4. Select **Google Workspace (Gmail) migration** as the migration type.
 
+- *_Migration endpoint name _:__ Enter a label with no spaces or special characters (e.g., `GSuiteEndpoint` or `GoogleMigration`). This is just for your reference inside Microsoft 365.
+- **Maximum concurrent migrations:** Keep `20` (the default).
+- **Maximum concurrent incremental syncs:** Keep `10` (the default).
 ### 2. Automate Prerequisites and Link Tenant
 1. Under **Prerequisites for Google Workspace migration**, choose **Automate the configuration of your Google Workspace for migration**.
 2. Click **Automate**.
@@ -116,6 +134,13 @@ Search for each of the following APIs in the top Cloud Console search bar, open 
 3. Upload the **JSON key file** you downloaded from Google Cloud in Phase 1.
 4. Upload your prepared **CSV file** containing the list of target email addresses mapping the Google source mailboxes to the Microsoft destination mailboxes.
 5. Choose your target delivery options, save, and **Start** the migration batch.
+
+csv file should look like this
+```bash
+EmailAddress
+info@mysajewel.com
+user2@mysajewel.com
+```
 
 
 
