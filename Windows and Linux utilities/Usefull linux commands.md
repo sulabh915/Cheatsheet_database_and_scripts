@@ -675,6 +675,65 @@ passwd: password updated successfully
 | `groupmod` | Modify a group definition on the system. |
 
 
+## Process management:
+
+
+| **State** | **Meaning** |
+| :--- | :--- |
+| **R** | **Running.** This means that the process is running or ready to run. |
+| **S** | **Sleeping.** The process is not running; rather, it is waiting for an event, such as a keystroke or network packet. |
+| **D** | **Uninterruptible sleep.** The process is waiting for I/O such as a disk drive. |
+| **T** | **Stopped.** The process has been instructed to stop. |
+| **Z** | **Defunct or “zombie” process.** This is a child process that has terminated but has not been cleaned up by its parent. |
+| **<** | **High-priority process.** It’s possible to grant more importance to a process, giving it more time on the CPU. This property of a process is called niceness. A process with high priority is said to be less nice because it’s taking more of the CPU’s time, which leaves less for everybody else. |
+| **N** | **Low-priority process.** A process with low priority (a nice process) will get processor time only after other processes with higher priority have been serviced. |
+
+Commands:
+```bash
+ps auxf
+ps -eLf
+
+top #Viewing Processes Dynamically alternate and better commands are htop and btop
+
+```
+
+
+### Row 1: System Summary
+
+| **Field** | **Meaning** |
+| :--- | :--- |
+| **`top`** | The name of the program. |
+| **`14:59:20`** | The current time of day. |
+| **`up 6:30`** | This is called **uptime**. It is the amount of time since the machine was last booted. In this example, the system has been up for six-and-a-half hours. |
+| **`2 users`** | There are two users logged in. |
+| **`load average:`** | Load average refers to the number of processes that are waiting to run (that is, the number of processes that are in a runnable state and are sharing the CPU). Three values are shown, each for a different period of time: the last **60 seconds**, the previous **5 minutes**, and the previous **15 minutes**. Values less than `1.0` indicate that the machine is not busy. |
+
+### Row 2: Tasks
+
+| **Field** | **Meaning** |
+| :--- | :--- |
+| **`Tasks:`** | This summarizes the number of processes and their various process states. |
+
+### Row 3: CPU Usage
+
+| **Field** | **Meaning** |
+| :--- | :--- |
+| **`Cpu(s):`** | This row describes the character of the activities that the CPU is performing. |
+| **`0.7%us`** | 0.7 percent of the CPU is being used for **user** processes (processes outside the kernel). |
+| **`1.0%sy`** | 1.0 percent of the CPU is being used for **system** (kernel) processes. |
+| **`0.0%ni`** | 0.0 percent of the CPU is being used by **“nice”** (low-priority) processes. |
+| **`98.3%id`** | 98.3 percent of the CPU is **idle**. |
+| **`0.0%wa`** | 0.0 percent of the CPU is **waiting** for I/O. |
+
+### Rows 4 & 5: Memory & Swap
+
+| **Field** | **Meaning** |
+| :--- | :--- |
+| **`Mem:`** | This shows how **physical RAM** is being used. |
+| **`Swap:`** | This shows how **swap space** (virtual memory) is being used. |
+
+
+
 
 
 
