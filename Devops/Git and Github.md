@@ -15,5 +15,8 @@ git restore #delete the file and restore with this commands
 git config --global user.email "test@test.com"
 git config --global user.name "Test"
 
-
+#push an existing repository from the command line
+git remote add origin https://github.com/sulabh916/repo_name.git
+git branch -M main
+git push -u origin main
 ```
