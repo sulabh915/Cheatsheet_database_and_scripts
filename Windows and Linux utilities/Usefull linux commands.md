@@ -733,9 +733,22 @@ top #Viewing Processes Dynamically alternate and better commands are htop and bt
 | **`Swap:`** | This shows how **swap space** (virtual memory) is being used. |
 
 
+#### Putting a Process in the Background
 
+```bash
+xlogo &
+jobs
+```
 
+#### Returning a Process to the Foreground
+```bash
+fg %1
+```
 
+#### Stopping (Pausing) a Process (Press ctrl + z)
+```bash
+bg %1
+```
 
 must used linux utilities for master grep,sed,tr,ed,awk ,uniq,sort and vi.
 
